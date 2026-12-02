@@ -19,6 +19,6 @@ if len(sys.argv) > 2 and sys.argv[2]:
 json.dump(m, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 PY
 rm -f "$OUT"
-(cd "$TMP" && zip -q -r "$OUT" manifest.json icon.svg reddit youtube instagram)
+(cd "$TMP" && zip -q -r "$OUT" manifest.json icon.svg icon-48.png icon-96.png icon-128.png reddit youtube instagram)
 rm -rf "$TMP"
 echo "Créé : $OUT ($(python3 -c "import json,zipfile,sys;print('version', json.loads(zipfile.ZipFile(sys.argv[1]).read('manifest.json'))['version'])" "$OUT"))"
